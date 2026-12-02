@@ -152,3 +152,14 @@ DSH の最新版 `0.2.2-rc.1`（npm の `latest` / `next`）に対し、`dsh-v0.
 - 動画は今も attachment の対象外。
 - 動作確認：クラウドで `@deepseek-ai/dsh@0.2.2-rc.1` の web プロファイルに、この変更を含む作業ツリーを `dsh plugin --profile web add file:<dir>` で入れ、模擬 OpenRouter（`mock.openrouter.ai` を `/etc/hosts` で一時的にローカルへ向け、DSH の設定画面で OpenRouter の Base URL に指定した。確認後に戻した）で次を確かめた：プラグインの読み込みと画像・動画モデルの取得、エージェントからの画像生成（承認カード・保存・サムネイル・料金 0.04 USD・「画像生成に使う」などのボタン）、動画ジョブの登録・完了の保存・セッションへの通知（通知で始まったターンでの再生成は、承認カードが出る）、`/image`（`--model` 指定の生成）、チャット欄の「Media」メニュー、設定画面の表示と保存（既定の画像モデルが `cordis.patch.yml` に書かれる）。
 - `0.2.2-rc.2` はタグ（`dsh-v0.2.2-rc.2`、2026-11-11）だけで、npm には未公開（確認時点）。公開されたら同じ手順で確かめる。
+
+## 14. 0.2.2-rc.5 との差分（2026-12-02）
+
+DSH の最新版 `0.2.2-rc.5`（npm の `latest` / `next`、2026-11-18 公開）に対し、`dsh-v0.2.2-rc.1` からの差分と npm の公開物で、本プラグインが使う API を確かめた。コードの修正は要らなかった。§13 の「`0.2.2-rc.2` は npm に未公開」は、その後 `rc.2`〜`rc.5` が公開されて解消した。
+
+- 型：開発用の依存を `0.2.2-rc.5` に上げて `pnpm check`（型チェック、ビルド、テスト 115 件、CHANGELOG の検査）が通る。`pnpm build` で `lib/` に差分が出ない。
+- 依存：DSH は引き続き cordis `4.1.0`、schemastery `3.19.0` を使う。peer の範囲（cordis `>=4.0.4 <4.2.0`、`dsh-*` `>=0.2.0-rc.2 <0.3.0`）は `0.2.2-rc.5` を含むので変えていない。
+- ホスト側：`tools` の `ToolGuard` は文字列のほかに `ToolGuardDenial` オブジェクトも返せるようになった（`checkGuards` の戻り値も `ToolGuardDenial | undefined` に変わった）。本プラグインは文字列を返すだけなので影響しない。`llm/adapters-updated`、`agent/pre-step`、`tools/pre-execute`、`settings`、`credentials`、`attachment` の使い方に変更はない。
+- ブラウザ側：使っているスロット（`sidebar.right.tab.document`、`plugins.row.config`、`tool.call.toolview`、`conversation.chat.commandview`、`conversation.chat.turnTail`、`conversation.input.left`）は種類・スコープとも同じ。`ui-slots` に `hoc` 種別が加わるなど追加だけで、既存の登録方法は変わっていない。`dsh.client.inject` に書いたパッケージはすべて残っている。
+- 動作確認：クラウドで `@deepseek-ai/dsh@0.2.2-rc.5` の web プロファイル（`DSH_HOME` は一時ディレクトリ）に、`git+https://github.com/so16tm/dsh-media-gen.git#5cb93d0`（依存を上げた版）を `dsh plugin --profile web add` で入れ、模擬 OpenRouter で確かめた。模擬は `mock.openrouter.ai` を `/etc/hosts` で一時的にローカルへ向け、自己署名証明書を `NODE_EXTRA_CA_CERTS` で信頼させた。プロファイルの `cordis.patch.yml` で `llm-pi-ai` の `openrouter` に `baseURL`・`api: openai-completions`・モデルを、`agent-default-model` にそのモデルを指定した（`rc.5` の pi-ai は、カタログにないモデルに `api` の指定を求める）。確かめたこと：プラグインの読み込みと画像・動画モデルの取得、チャット欄の「Media」メニューでの会話ごとのモデル選択、エージェントからの画像生成（承認カード・料金 0.04 USD・保存・サムネイル・「画像生成に使う」などのボタン）、動画ジョブの登録・完了の保存・セッションへの通知、動画のプレビュー（右のサイドバーで mp4 が再生できる状態になる）、`/image --yes`、設定画面の表示と保存（既定の画像モデルが `cordis.patch.yml` に書かれる）。確認後に `/etc/hosts` とプロセスを元に戻した。
+- 対象外：`0.2.3-alpha.3`（npm の `alpha`）は確かめていない。cordis `4.2.0-alpha.2` を使うので、`0.2.3` の正式版が出たら peer の cordis の上限を見直す。
