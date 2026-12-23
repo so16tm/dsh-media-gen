@@ -105,7 +105,7 @@
 - [x] ツール結果での画像・動画の表現 → 画像は attachment。動画は自前で保存して `present` で提示する（§5）。
 - [x] ジョブ永続化・再起動時の回復 → storage-domain と schedule 方式（§6）。
 - [x] 画像・動画 API の最新仕様 → §7。
-- [x] 対象 DSH バージョンと互換性方針 → `0.2.0-rc.2` 以上 `0.3.0` 未満（2026-10-14 決定）。調査は `0.2.1-alpha.2` で行ったため、`0.2.0-rc.2` との差分は §10 に記録する。
+- [x] 対象 DSH バージョンと互換性方針 → `0.2.0-rc.2` 以上 `0.3.0` 未満（2026-10-14 決定。2026-12-23 に `0.4.0` 未満へ広げた、§15）。調査は `0.2.1-alpha.2` で行ったため、`0.2.0-rc.2` との差分は §10 に記録する。
 
 ## 9. 段階1に進む前に決めること
 
@@ -163,3 +163,13 @@ DSH の最新版 `0.2.2-rc.5`（npm の `latest` / `next`、2026-11-18 公開）
 - ブラウザ側：使っているスロット（`sidebar.right.tab.document`、`plugins.row.config`、`tool.call.toolview`、`conversation.chat.commandview`、`conversation.chat.turnTail`、`conversation.input.left`）は種類・スコープとも同じ。`ui-slots` に `hoc` 種別が加わるなど追加だけで、既存の登録方法は変わっていない。`dsh.client.inject` に書いたパッケージはすべて残っている。
 - 動作確認：クラウドで `@deepseek-ai/dsh@0.2.2-rc.5` の web プロファイル（`DSH_HOME` は一時ディレクトリ）に、`git+https://github.com/so16tm/dsh-media-gen.git#5cb93d0`（依存を上げた版）を `dsh plugin --profile web add` で入れ、模擬 OpenRouter で確かめた。模擬は `mock.openrouter.ai` を `/etc/hosts` で一時的にローカルへ向け、自己署名証明書を `NODE_EXTRA_CA_CERTS` で信頼させた。プロファイルの `cordis.patch.yml` で `llm-pi-ai` の `openrouter` に `baseURL`・`api: openai-completions`・モデルを、`agent-default-model` にそのモデルを指定した（`rc.5` の pi-ai は、カタログにないモデルに `api` の指定を求める）。確かめたこと：プラグインの読み込みと画像・動画モデルの取得、チャット欄の「Media」メニューでの会話ごとのモデル選択、エージェントからの画像生成（承認カード・料金 0.04 USD・保存・サムネイル・「画像生成に使う」などのボタン）、動画ジョブの登録・完了の保存・セッションへの通知、動画のプレビュー（右のサイドバーで mp4 が再生できる状態になる）、`/image --yes`、設定画面の表示と保存（既定の画像モデルが `cordis.patch.yml` に書かれる）。確認後に `/etc/hosts` とプロセスを元に戻した。
 - 対象外：`0.2.3-alpha.3`（npm の `alpha`）は確かめていない。cordis `4.2.0-alpha.2` を使うので、`0.2.3` の正式版が出たら peer の cordis の上限を見直す。
+
+## 15. 0.3.0-rc.5 との差分（2026-12-23）
+
+DSH の最新版 `0.3.0-rc.5`（npm の `next`、2026-12-23 公開。`latest` は `0.3.0-rc.4`）に対し、npm の公開物（型定義、実行時のコード、同梱の `docs/upgrade-guide/`）で、本プラグインが使う API を確かめた。コードの修正は要らなかった。§14 の「`0.2.3-alpha.3` は確かめていない」は、`0.2.3` の正式版が出ないまま `0.3.0` の系列に移ったので対象外になった。
+
+- 互換チェック：DSH は `engines.dsh` があればそれを、なければ `@deepseek-ai/dsh-*` の peer を、実行中の版と照合して導入を断る（`dsh-app-boot` の `evaluatePluginCompatibility`、prerelease も範囲に含める）。変更前の `<0.3.0` は `0.3.0-rc.4` と `rc.5` を通すが `0.3.0` を断る。`<0.4.0` にした後は `0.2.0-rc.2`、`0.2.2-rc.5`、`0.3.0-rc.4`、`0.3.0-rc.5`、`0.3.0` のすべてを通すことを、この関数を直接呼んで確かめた。
+- 依存：DSH は cordis `4.2.1`、schemastery `3.20.1` を使う。schemastery `3.19.0` と `3.20.1` は `lib/index.mjs` が同じで、依存する cosmokit の版が違う。`pnpm-workspace.yaml` の `overrides` も `3.20.1` にした。
+- ブラウザ側：`0.3.0` の画面は React 19 で動く。使う API に削除されたものはなく、`@types/react` 19.3 で型チェックが通り、`lib/` に差分は出ない。`ui-primitives` は動的プラグインになったが、パッケージ名での読み込みは引き続き使える。使っているスロットは残っている。
+- 動作確認：クラウドで `@deepseek-ai/dsh@0.3.0-rc.5` の web プロファイル（`DSH_HOME` は一時ディレクトリ）に `#b9a14d1` を `dsh plugin --profile web add` で入れ、模擬 OpenRouter で確かめた。画像と動画のモデル選択、承認カードと概算料金、画像生成と保存、サムネイルと「チャットに使う」、生成カード（動画の最初のフレーム指定と概算料金）からの画像入力つき動画の送信、動画ジョブの完了保存と通知、`present` した mp4 の右サイドバーでの再生、`/media-jobs`、`/image --yes`、設定画面の表示と既定の画像モデルの保存。`0.3.0-rc.4` と `0.2.2-rc.5` では、モデル選択から承認つきの画像生成までを確かめた。`0.2.0` 系と `0.2.1` 系は、依存を上げた後は確かめていない。
+- 画面の変化（DSH 側）：動画ジョブの完了通知は、会話では「Execution requested」の折りたたみ行になり、開くと本文が読める。
