@@ -56,27 +56,27 @@
   },
   "dependencies": {
     "@cwasm/webp": "~0.1.5",
-    "@deepseek-ai/schemastery": "~3.19.0",
+    "@deepseek-ai/schemastery": "~3.20.1",
     "omggif": "~1.0.10"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": ">=4.0.4 <4.2.0",
-    "@deepseek-ai/dsh-attachment": ">=0.2.0-rc.2 <0.3.0",
-    "@deepseek-ai/dsh-credentials": ">=0.2.0-rc.2 <0.3.0",
-    "@deepseek-ai/dsh-llm": ">=0.2.0-rc.2 <0.3.0",
-    "@deepseek-ai/dsh-settings": ">=0.2.0-rc.2 <0.3.0",
-    "@deepseek-ai/dsh-tools": ">=0.2.0-rc.2 <0.3.0"
+    "@deepseek-ai/cordis": ">=4.0.4 <4.3.0",
+    "@deepseek-ai/dsh-attachment": ">=0.2.0-rc.2 <0.4.0",
+    "@deepseek-ai/dsh-credentials": ">=0.2.0-rc.2 <0.4.0",
+    "@deepseek-ai/dsh-llm": ">=0.2.0-rc.2 <0.4.0",
+    "@deepseek-ai/dsh-settings": ">=0.2.0-rc.2 <0.4.0",
+    "@deepseek-ai/dsh-tools": ">=0.2.0-rc.2 <0.4.0"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "~4.1.0",
-    "@deepseek-ai/dsh-attachment": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-credentials": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-llm": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-settings": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-tools": "0.2.2-rc.5",
+    "@deepseek-ai/cordis": "~4.2.1",
+    "@deepseek-ai/dsh-attachment": "0.3.0-rc.5",
+    "@deepseek-ai/dsh-credentials": "0.3.0-rc.5",
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.5",
+    "@deepseek-ai/dsh-settings": "0.3.0-rc.5",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.5",
     "@types/node": "^22.10.0",
     "@types/omggif": "^1.0.5",
-    "@types/react": "~18.3.31",
+    "@types/react": "~19.3.0",
     "esbuild": "0.28.2",
     "typescript": "~5.9.2",
     "vitest": "^3.2.4"
