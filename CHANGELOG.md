@@ -2,7 +2,9 @@
 
 各版は `v<版>` のタグで公開します。`dsh plugin --profile <profile> add git+https://github.com/so16tm/dsh-media-gen.git#v<版>` で、その版を入れられます。
 
-## 未公開
+## v0.1.1
+
+対応 DSH: `0.2.0-rc.2` 以降、`0.4.0` 未満（確認済み：`0.2.2-rc.5`、`0.3.0-rc.4`、`0.3.0-rc.5`）
 
 - DSH `0.3.0` に対応した（`0.3.0-rc.4`、`0.3.0-rc.5` で確認。`0.2.2-rc.5` でも引き続き動く）。DSH の `dsh-*` の peer を `0.2.0-rc.2` 以降 `0.4.0` 未満に、`@deepseek-ai/cordis` を `4.0.4` 以上 `4.3.0` 未満に広げた。これまでの範囲（`<0.3.0`）のままだと、`0.3.0` の正式版で DSH の互換チェックに弾かれる。開発用の依存を `0.3.0-rc.5`、cordis `~4.2.1`、`@types/react` `~19.3.0` に、`@deepseek-ai/schemastery` を DSH と同じ `3.20.1` に上げた。
 - 動画の最初・最後のフレームと参照画像が WebP や GIF のとき、PNG に変換して送る。Veo など JPEG と PNG しか受け付けないモデルで「Unsupported image format」になっていた。
